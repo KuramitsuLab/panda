@@ -51,15 +51,34 @@ panda.run(leftmost, panda.pandaAI)           # 対戦を再生して (黒の数,
 - 置けない場所を返す・エラーを起こすと反則負けになります
 - 画面には 🤖 と関数名が表示されます（`pandaAI` は 🐼）
 
+## 評価表を使った AI
+
+マスごとに点数をつけた「評価表」を使い、置ける場所のうち点数が一番高いマスに置く AI です。
+角は高得点、角のとなりは低得点にするのが定番の考え方です。
+
+```python
+panda.play(panda.hyoka)                 # 標準の評価表 (盤面の大きさに合わせて自動)
+panda.play(black=panda.hyoka, white=panda.pandaAI)
+
+table = panda.eval_table(6)             # 標準の表を取り出す。table[row][column] が点数
+table[0][0] = 100                       # 自分好みに書き換える
+panda.play(panda.make_hyoka(table))     # 自分の評価表で AI を作る
+```
+
+- `hyoka(board, stone)` … 標準の評価表を使う AI（同点なら左上が優先）
+- `make_hyoka(table)` … 評価表 `table` を使う AI 関数を作る
+- `eval_table(size)` … 標準の評価表を作る。表は `board` と同じ `table[row][column]` の形
+
 ### 使える関数
 
 | 関数 | 説明 |
 |---|---|
+| `hyoka(board, stone)` | 評価表を使う AI |
 | `pandaAI(board, stone)` | パンダ AI。左上から探して最初に置ける場所に置く（いつも同じ手） |
 | `legal_moves(board, stone)` | 置ける場所 `[(column, row), ...]` |
-| `can_place_x_y(board, stone, column, row)` | `(column, row)` に置けるか |
+| `can_place_at(board, stone, column, row)` | `(column, row)` に置けるか |
 | `can_place(board, stone)` | どこかに置けるか |
-| `random_place(board, stone)` | 置ける場所からランダムに 1 つ |
+| `random(board, stone)` | 置ける場所からランダムに 1 つ |
 | `move_stone(board, stone, column, row)` | 石を置いて board を更新。ひっくり返した座標のリストを返す |
 | `copy(board)` | 盤面のコピー（先読み用） |
 | `count_stone(board)` | `(黒の数, 白の数)` |

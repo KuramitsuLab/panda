@@ -4,7 +4,7 @@ import linecache
 import os
 import traceback
 
-from .othello import can_place_x_y
+from .othello import can_place_at
 
 AXES = 'column は左から数えた「列」、row は上から数えた「行」です（どちらも 0 から）。\n' \
        'return column, row の順（列が先）に返します。board[row][column] とは順番が逆なので注意！'
@@ -89,14 +89,14 @@ def check_move(board, stone, ret):
         raise MoveError(f'列と行は整数にしてください。返された値: {ret!r}', hint)
 
     pos = f'(column={column}, row={row})'
-    swapped = (0 <= row < n and 0 <= column < n and can_place_x_y(board, stone, row, column))
+    swapped = (0 <= row < n and 0 <= column < n and can_place_at(board, stone, row, column))
     swap_hint = (f'column と row を逆に返していませんか？ (column, row) = ({row}, {column}) なら置けます。\n'
                  + AXES) if swapped else AXES
     if not (0 <= column < n and 0 <= row < n):
         raise MoveError(f'{pos} は盤面の外です。column, row は 0 から {n - 1} までです。', swap_hint)
     if board[row][column] != 0:
         raise MoveError(f'{pos} にはすでに石があります。', swap_hint)
-    if not can_place_x_y(board, stone, column, row):
+    if not can_place_at(board, stone, column, row):
         raise MoveError(f'{pos} に置いても、相手の石を挟めません。', swap_hint)
     return column, row
 

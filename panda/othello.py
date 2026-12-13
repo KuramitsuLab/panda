@@ -4,7 +4,7 @@
 座標は (column, row) = (列, 行) で 0 始まり。左上が (0, 0)。
 盤面は board[row][column] で参照する（行が先、列が後）。
 """
-import random
+import random as _random
 
 EMPTY = 0
 BLACK = 1
@@ -48,7 +48,7 @@ def _flips(board, stone, column, row):
     return result
 
 
-def can_place_x_y(board, stone, column, row):
+def can_place_at(board, stone, column, row):
     """stone (1:黒, 2:白) を (column, row) = (列, 行) に置けるなら True。"""
     return len(_flips(board, stone, column, row)) > 0
 
@@ -58,7 +58,7 @@ def legal_moves(board, stone):
     return [(column, row)
             for row in range(len(board))
             for column in range(len(board[0]))
-            if can_place_x_y(board, stone, column, row)]
+            if can_place_at(board, stone, column, row)]
 
 
 def can_place(board, stone):
@@ -66,12 +66,12 @@ def can_place(board, stone):
     return len(legal_moves(board, stone)) > 0
 
 
-def random_place(board, stone):
+def random(board, stone):
     """置ける場所からランダムに 1 つ選んで (column, row) を返す。"""
     moves = legal_moves(board, stone)
     if not moves:
         raise ValueError('置ける場所がありません')
-    return random.choice(moves)
+    return _random.choice(moves)
 
 
 def move_stone(board, stone, column, row):
@@ -102,6 +102,6 @@ def pandaAI(board, stone):
     """
     for row in range(len(board)):
         for column in range(len(board[0])):
-            if can_place_x_y(board, stone, column, row):
+            if can_place_at(board, stone, column, row):
                 return column, row
     raise ValueError('置ける場所がありません')

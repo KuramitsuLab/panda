@@ -1,8 +1,8 @@
 import unittest
 
 import panda
-from panda import (BLACK, WHITE, Game, random_place, pandaAI, make_board, move_stone,
-                   can_place_x_y, legal_moves, count_stone, random_place)
+from panda import (BLACK, WHITE, Game, random, pandaAI, make_board, move_stone,
+                   can_place_at, legal_moves, count_stone, random)
 
 
 class Rules(unittest.TestCase):
@@ -34,26 +34,26 @@ class Rules(unittest.TestCase):
         b = make_board(6)
         self.assertEqual(move_stone(b, BLACK, 0, 0), [])
         self.assertEqual(b, make_board(6))
-        self.assertFalse(can_place_x_y(b, BLACK, 2, 2))   # occupied
-        self.assertFalse(can_place_x_y(b, BLACK, -1, 0))  # out of range
+        self.assertFalse(can_place_at(b, BLACK, 2, 2))   # occupied
+        self.assertFalse(can_place_at(b, BLACK, -1, 0))  # out of range
 
-    def test_random_place_legal(self):
+    def test_random_legal(self):
         b = make_board(6)
         for _ in range(20):
-            x, y = random_place(b, BLACK)
-            self.assertTrue(can_place_x_y(b, BLACK, x, y))
+            x, y = random(b, BLACK)
+            self.assertTrue(can_place_at(b, BLACK, x, y))
 
 
 class GameFlow(unittest.TestCase):
     def test_ai_vs_ai_finishes(self):
         for _ in range(20):
-            g = Game(random_place, random_place, 6)
+            g = Game(random, random, 6)
             ev = g.play_all()
             self.assertEqual(ev[-1]['type'], 'end')
             self.assertTrue(g.over)
 
     def test_human_black_click(self):
-        g = Game(None, random_place, 6)
+        g = Game(None, random, 6)
         self.assertEqual(g.start(), [])
         self.assertTrue(g.state()['human'])
         ev = g.click(3, 1)
@@ -63,11 +63,11 @@ class GameFlow(unittest.TestCase):
         self.assertTrue(g.state()['human'])
 
     def test_illegal_click(self):
-        g = Game(None, random_place, 6)
+        g = Game(None, random, 6)
         self.assertEqual(g.click(0, 0)[0]['type'], 'illegal')
 
     def test_human_white_ai_moves_first(self):
-        g = Game(random_place, None, 6)
+        g = Game(random, None, 6)
         ev = g.start()
         self.assertEqual([e['stone'] for e in ev], [BLACK])
         self.assertTrue(g.state()['human'])
@@ -79,7 +79,7 @@ class GameFlow(unittest.TestCase):
         def crash(board, stone):
             raise RuntimeError('boom')
         for ai in (bad, crash):
-            g = Game(ai, random_place, 6)
+            g = Game(ai, random, 6)
             ev = g.play_all()
             self.assertEqual(ev[-2]['type'], 'foul')
             self.assertEqual(ev[-1]['result'], 'white')
@@ -89,13 +89,13 @@ class GameFlow(unittest.TestCase):
             for row in board:
                 row[:] = [BLACK] * len(row)
             return 0, 0
-        g = Game(cheat, random_place, 6)
+        g = Game(cheat, random, 6)
         g.play_all()
         self.assertEqual(count_stone(g.init_board), (2, 2))
         self.assertNotEqual(count_stone(g.board), (36, 0))
 
     def test_reset(self):
-        g = Game(None, random_place, 6)
+        g = Game(None, random, 6)
         g.click(3, 1)
         r = g.handle('reset')
         self.assertEqual(r['init'], make_board(6))
@@ -104,7 +104,7 @@ class GameFlow(unittest.TestCase):
     def test_labels(self):
         from panda.game import label
         self.assertEqual(label(pandaAI), '🐼')
-        self.assertEqual(label(random_place), '🤖 random_place')
+        self.assertEqual(label(random), '🤖 random')
         self.assertEqual(label(lambda b, s: (0, 0)), '🤖')
 
         def my_ai(b, s):
@@ -193,6 +193,42 @@ class PandaAITest(unittest.TestCase):
         self.assertEqual(r1[-1]['type'], 'end')
 
 
+class HyokaTest(unittest.TestCase):
+    def test_table_shape(self):
+        for n in (4, 6, 8):
+            t = panda.eval_table(n)
+            self.assertEqual((len(t), len(t[0])), (n, n))
+            self.assertEqual(t[0][0], 30)
+            self.assertEqual(t[0][n - 1], t[n - 1][0])  # 対称
+        self.assertEqual(panda.eval_table(8)[1][1], -15)
+
+    def test_prefers_corner(self):
+        b = [[0] * 6 for _ in range(6)]
+        b[0][1], b[0][2] = WHITE, BLACK      # 黒は (0,0) の角に置ける
+        b[3][3], b[3][4], b[3][5] = BLACK, WHITE, 0
+        self.assertEqual(panda.hyoka(b, BLACK), (0, 0))
+
+    def test_custom_table_and_size_check(self):
+        t = [[0] * 6 for _ in range(6)]
+        t[4][2] = 99                          # 初期盤面で黒が置ける (2,4) を最優先
+        self.assertEqual(panda.make_hyoka(t)(make_board(6), BLACK), (2, 4))
+        with self.assertRaises(ValueError):
+            panda.make_hyoka(t)(make_board(8), BLACK)
+
+    def test_full_game_and_label(self):
+        from panda.game import label
+        ev = Game(panda.hyoka, pandaAI, 8).play_all()
+        self.assertEqual(ev[-1]['type'], 'end')
+        self.assertEqual(label(panda.hyoka), '🤖 hyoka')
+
+    def test_beats_random_mostly(self):
+        wins = 0
+        for _ in range(100):
+            ev = Game(panda.hyoka, random, 8).play_all()
+            wins += ev[-1]['result'] == 'black'
+        self.assertGreater(wins, 55)
+
+
 class PlayAPI(unittest.TestCase):
     def setUp(self):
         import panda.widget as w
@@ -212,23 +248,23 @@ class PlayAPI(unittest.TestCase):
         self.assertIs(g.players[WHITE], pandaAI)
 
     def test_positional_ai_is_white(self):
-        f = lambda b, s: random_place(b, s)
+        f = lambda b, s: random(b, s)
         panda.play(f)
         self.assertIs(self.shown[0][0].players[WHITE], f)
 
     def test_black_only_human_is_white(self):
-        panda.play(black=random_place)
+        panda.play(black=random)
         g, _ = self.shown[0]
         self.assertIsNone(g.players[WHITE])
 
     def test_func_vs_func_replays(self):
-        panda.play(black=random_place, white=random_place, board=8)
+        panda.play(black=random, white=random, board=8)
         g, replay = self.shown[0]
         self.assertEqual(replay[-1]['type'], 'end')
 
     def test_conflict(self):
         with self.assertRaises(ValueError):
-            panda.play(random_place, black=random_place)
+            panda.play(random, black=random)
 
     def test_run_returns_counts(self):
         b, w = panda.run()

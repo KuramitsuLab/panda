@@ -4,7 +4,7 @@ import traceback
 
 from .check import MoveError, check_move, describe_exception, validate_ai
 from .othello import (BLACK, WHITE, make_board, copy, legal_moves,
-                      move_stone, count_stone, can_place_x_y, pandaAI)
+                      move_stone, count_stone, can_place_at, pandaAI)
 
 
 def label(fn):
@@ -139,7 +139,7 @@ class Game(object):
         events = []
         if self.over or self.players[self.turn] is not None:
             return events
-        if not can_place_x_y(self.board, self.turn, column, row):
+        if not can_place_at(self.board, self.turn, column, row):
             return [{'type': 'illegal', 'x': column, 'y': row}]
         self._apply(events, self.turn, column, row)
         return self._advance(events)

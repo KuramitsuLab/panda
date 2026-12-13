@@ -2,10 +2,11 @@
 
 AI は ``place(board, stone)`` という関数で、置く場所 ``(column, row)`` = (列, 行) を返す。
 """
-from .othello import (BLACK, WHITE, EMPTY, make_board, copy, can_place_x_y,
-                      can_place, legal_moves, random_place, move_stone,
+from .othello import (BLACK, WHITE, EMPTY, make_board, copy, can_place_at,
+                      can_place, legal_moves, random, move_stone,
                       count_stone, pandaAI)
 from .game import Game
+from .table import eval_table, make_hyoka, hyoka
 
 __version__ = '0.2.0'
 
