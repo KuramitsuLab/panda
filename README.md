@@ -3,13 +3,48 @@
 パンダオセロ — Google Colab 上でオセロを遊べて、自分でオセロ AI を作って戦わせられる教材ライブラリです。
 盤面の表示・アニメーション・クリック操作は JavaScript で動き、AI は Python で書きます。
 
-## インストール (Colab のセルで)
+## Colab での使い方
 
-PyPI には登録していません。GitHub から直接インストールします。
+1. [Google Colab](https://colab.research.google.com/) を開き、「ノートブックを新規作成」を選びます（Google アカウントが必要です）。
+2. 最初のセルに次の 1 行を書き、セルの左の ▶ ボタン（または `Shift + Enter`）で実行します。
+   PyPI には登録していないので、GitHub から直接インストールします。
 
-```python
-!pip install git+https://github.com/KuramitsuLab/panda
-```
+   ```python
+   !pip install git+https://github.com/KuramitsuLab/panda
+   ```
+
+3. 次のセルで、オセロを表示します。盤面が出たら、クリックして遊びます。
+
+   ```python
+   import panda
+   panda.play()
+   ```
+
+4. 自分の AI を作るときは、新しいセルに関数を書いて、`play` に渡します。
+
+   ```python
+   def my_ai(board, stone):
+       return panda.legal_moves(board, stone)[0]
+
+   panda.play(my_ai)                               # 人間 vs my_ai
+   panda.play(black=my_ai, white=panda.hyoka)      # AI 同士の対戦
+   ```
+
+   AI を書き直したら、そのセルをもう一度実行してから `panda.play(...)` を実行し直します。
+
+### うまくいかないとき
+
+- **盤面が出ない・クリックしても反応しない**: Colab 上で実行していますか？ 対戦 (`panda.play`) は Colab の機能を使うため、
+  ローカルの Jupyter では動きません（AI 同士の `panda.run` は動きます）。
+- **「Python と通信できません」と出る**: ランタイムが切れたか、保存済みの出力を開き直した状態です。`panda.play(...)` のセルをもう一度実行してください。
+- **ライブラリを更新したのに反映されない**: 次のように入れ直し、メニューの「ランタイム → セッションを再起動」を実行してから、`import panda` をやり直します。
+
+  ```python
+  !pip install --force-reinstall --no-deps git+https://github.com/KuramitsuLab/panda
+  ```
+
+- **反則負けになる**: 画面とセルの出力に、原因と直し方のヒントが出ます。
+  列と行の順番（`return column, row`）の間違いが多いので注意しましょう。
 
 ## 遊ぶ
 
