@@ -5,6 +5,11 @@
 
 ## Colab での使い方
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KuramitsuLab/panda/blob/main/notebooks/panda_othello.ipynb)
+
+サンプルノートブック [`notebooks/panda_othello.ipynb`](notebooks/panda_othello.ipynb) を上のボタンから開くと、インストールから AI 作りまでを順に試せます。
+自分で一から始める場合は、次の手順です。
+
 1. [Google Colab](https://colab.research.google.com/) を開き、「ノートブックを新規作成」を選びます（Google アカウントが必要です）。
 2. 最初のセルに次の 1 行を書き、セルの左の ▶ ボタン（または `Shift + Enter`）で実行します。
    PyPI には登録していないので、GitHub から直接インストールします。
