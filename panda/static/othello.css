@@ -1,0 +1,17 @@
+.panda-root { display: inline-block; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #f4f7f2; color: #222; border-radius: 12px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.panda-root .p-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.panda-root .p-player { flex: 1; display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 20px; border: 2px solid transparent; background: #e6ebe3; font-size: 15px; }
+.panda-root .p-player.active { border-color: #e8a317; background: #fff6dc; }
+.panda-root .p-player .p-cnt { margin-left: auto; font-size: 18px; font-variant-numeric: tabular-nums; }
+.panda-root .p-disc { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #555; flex: none; }
+.panda-root .p-disc.b { background: #111; }
+.panda-root .p-disc.w { background: #fff; }
+.panda-root canvas { display: block; max-width: 100%; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+.panda-root .p-status { min-height: 1.5em; margin: 8px 2px 4px; font-size: 15px; }
+.panda-root .p-status.warn { color: #c0392b; }
+.panda-root .p-ctrl { display: flex; gap: 6px; }
+.panda-root button { font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid #9aa79a;
+  border-radius: 6px; background: #fff; color: #222; cursor: pointer; }
+.panda-root button:hover { background: #eef3ec; }

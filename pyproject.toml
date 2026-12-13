@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panda"
+version = "0.1.0"
+description = "Panda Othello - Google Colab 上で遊べる・AIを作れるオセロ"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kimio Kuramitsu" }]
+requires-python = ">=3.8"
+dependencies = ["ipython"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Framework :: IPython",
+    "Intended Audience :: Education",
+]
+
+[project.urls]
+Homepage = "https://github.com/KuramitsuLab/panda"
+
+[tool.setuptools]
+packages = ["panda"]
+
+[tool.setuptools.package-data]
+panda = ["static/*"]
