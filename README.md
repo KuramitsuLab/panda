@@ -3,6 +3,8 @@
 パンダオセロ — Google Colab 上でオセロを遊べて、自分でオセロ AI を作って戦わせられる教材ライブラリです。
 盤面の表示・アニメーション・クリック操作は JavaScript で動き、AI は Python で書きます。
 
+📖 講義ノート: <https://note.com/kkuramitsu/n/n15682979bfaa>
+
 ## Colab での使い方
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KuramitsuLab/panda/blob/main/notebooks/panda_othello.ipynb)
