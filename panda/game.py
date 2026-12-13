@@ -3,18 +3,19 @@ import time
 import traceback
 
 from .othello import (BLACK, WHITE, make_board, copy, legal_moves,
-                      move_stone, count_stone, can_place_x_y)
+                      move_stone, count_stone, can_place_x_y, pandaAI)
 
 
-def _face(ai):
-    try:
-        return str(ai.face())
-    except Exception:
+def label(fn):
+    """AI 関数の表示名。pandaAI は 🐼、それ以外は 🤖 + 関数名。"""
+    if fn is pandaAI:
         return '🐼'
+    name = getattr(fn, '__name__', '')
+    return '🤖' if name in ('', '<lambda>') else '🤖 ' + name
 
 
 class Game(object):
-    """黒・白それぞれに AI か人間(None)を割り当てて進める。
+    """黒・白それぞれに AI 関数 place(board, stone) か人間(None)を割り当てて進める。
 
     イベントは dict:
       move : 石を置いた  {stone, x, y, flips, black, white, time}
@@ -44,7 +45,7 @@ class Game(object):
 
     def face(self, stone):
         ai = self.players[stone]
-        return '🧑' if ai is None else _face(ai)
+        return '🧑' if ai is None else label(ai)
 
     def state(self):
         black, white = count_stone(self.board)
@@ -82,7 +83,7 @@ class Game(object):
         ai = self.players[stone]
         start = time.time()
         try:
-            x, y = ai.place(copy(self.board), stone)
+            x, y = ai(copy(self.board), stone)
             x, y = int(x), int(y)
         except Exception as e:
             traceback.print_exc()

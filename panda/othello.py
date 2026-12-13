@@ -93,15 +93,14 @@ def count_stone(board):
     return black, white
 
 
-class PandaAI(object):
-    """ランダムに置くパンダ。これを真似して自分の AI を作ろう。
+def pandaAI(board, stone):
+    """パンダ AI: 左上から順に探して、最初に置ける場所に置く（いつも同じ手を打つ）。
 
-    AI は ``face()`` と ``place(board, stone)`` を持つオブジェクト。
-    ``place`` は置く場所 ``(x, y)`` を返す。
+    AI は place(board, stone) という関数で、置く場所 (x, y) を返す。
+    これを真似して自分の AI を作ろう。
     """
-
-    def face(self):
-        return '🐼'
-
-    def place(self, board, stone):
-        return random_place(board, stone)
+    for y in range(len(board)):
+        for x in range(len(board[0])):
+            if can_place_x_y(board, stone, x, y):
+                return x, y
+    raise ValueError('置ける場所がありません')

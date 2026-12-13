@@ -1,41 +1,54 @@
-"""Panda Othello: Google Colab で遊べる・AI を作れるオセロ。"""
-import time as _time
+"""Panda Othello: Google Colab で遊べる・AI を作れるオセロ。
 
-from .othello import (BLACK, WHITE, EMPTY, PandaAI, make_board, copy,
-                      can_place_x_y, can_place, legal_moves, random_place,
-                      move_stone, count_stone)
+AI は ``place(board, stone)`` という関数で、置く場所 ``(x, y)`` を返す。
+"""
+from .othello import (BLACK, WHITE, EMPTY, make_board, copy, can_place_x_y,
+                      can_place, legal_moves, random_place, move_stone,
+                      count_stone, pandaAI)
 from .game import Game
 
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 
 
-def play(ai=None, board=None, human=BLACK):
-    """人間 (黒=先手) が AI と対戦する。
+def play(ai=None, board=None, *, black=None, white=None):
+    """オセロを表示する。AI は place(board, stone) 関数。
 
-    ai: AI オブジェクト (省略するとランダムに置くパンダ)
-    board: 6 / 8 などの大きさ、または盤面そのもの
-    human: BLACK なら先手、WHITE なら後手で遊ぶ
+    play()                      人間(黒) vs パンダ(pandaAI)
+    play(my_ai)                 人間(黒) vs my_ai
+    play(black=f1, white=f2)    f1 対 f2 の対戦を再生 (AI 同士)
+    play(white=f)               人間(黒) vs f
+    play(black=f)               f(黒) vs 人間(白)
+
+    board: 6 / 8 などの大きさ、または盤面そのもの (省略すると 6)
     """
     from .widget import show
-    ai = ai or PandaAI()
-    players = {BLACK: None, WHITE: ai} if human == BLACK else {BLACK: ai, WHITE: None}
-    game = Game(players[BLACK], players[WHITE], board)
-    show(game)
+    if ai is not None:
+        if black is not None or white is not None:
+            raise ValueError('ai と black/white は同時に指定できません')
+        white = ai
+    if black is None and white is None:
+        white = pandaAI
+    game = Game(black, white, board)
+    if black is not None and white is not None:
+        show(game, replay=game.play_all())
+        _report(game)
+    else:
+        show(game)
 
 
-def run(blackai=None, whiteai=None, board=None):
-    """AI 同士を対戦させて、結果を再生する。(黒の数, 白の数) を返す。"""
+def _report(game):
+    b, w = count_stone(game.board)
+    print(f'先手 黒 {game.face(BLACK)}: {b}  後手 白 {game.face(WHITE)}: {w}')
+    print(f'思考時間: 黒 {game.times[BLACK]:.5f}秒, 白 {game.times[WHITE]:.5f}秒')
+    return b, w
+
+
+def run(black=None, white=None, board=None):
+    """AI 同士を対戦させて再生し、(黒の数, 白の数) を返す。省略は pandaAI。"""
     from .widget import show
-    blackai = blackai or PandaAI()
-    whiteai = whiteai or PandaAI()
-    game = Game(blackai, whiteai, board)
-    events = game.play_all()
-    show(game, replay=events)
-    black, white = game.state()['black'], game.state()['white']
-    print(f'先手 黒 {game.face(BLACK)}: {black}  後手 白 {game.face(WHITE)}: {white}')
-    print(f'思考時間: 黒 {game.face(BLACK)}: {game.times[BLACK]:.5f}秒, '
-          f'白 {game.face(WHITE)}: {game.times[WHITE]:.5f}秒')
-    return black, white
+    game = Game(black or pandaAI, white or pandaAI, board)
+    show(game, replay=game.play_all())
+    return _report(game)
 
 
 play_othello = play

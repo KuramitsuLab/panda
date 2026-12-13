@@ -15,43 +15,47 @@ PyPI には登録していません。GitHub から直接インストールし�
 
 ```python
 import panda
-panda.play()          # 6x6 の盤面で、パンダ(ランダムAI)と対戦
+panda.play()          # 人間(黒) vs パンダ(pandaAI)。6x6
 panda.play(board=8)   # 8x8
-panda.play(human=panda.WHITE)  # 後手で遊ぶ
 ```
 
 盤面をクリックして石を置きます（置ける場所には白い点が出ます）。
 
 ## AI を作る
 
-`face()` と `place(board, stone)` を持つクラスを作ります。
-`place` は置く場所 `(x, y)` を返します（左上が `(0, 0)`）。
+AI は `place(board, stone)` という**関数**です。置く場所 `(x, y)` を返します（左上が `(0, 0)`）。
 
 ```python
 import panda
 
-class MyAI(panda.PandaAI):
-    def face(self):
-        return '🦊'
+def leftmost(board, stone):
+    # 置ける場所のうち、いちばん左上を選ぶ
+    return panda.legal_moves(board, stone)[0]
 
-    def place(self, board, stone):
-        # 置ける場所のうち、いちばん左上を選ぶ
-        x, y = panda.legal_moves(board, stone)[0]
-        return x, y
-
-panda.play(MyAI())               # 人間 vs MyAI
-panda.run(MyAI(), panda.PandaAI())  # AI 同士の対戦を再生 → (黒の数, 白の数)
+panda.play(leftmost)                              # 人間(黒) vs leftmost
+panda.play(black=leftmost, white=panda.pandaAI)  # 関数 vs 関数 の対戦を再生
+panda.play(black=leftmost)                        # leftmost(黒) vs 人間(白)
+panda.run(leftmost, panda.pandaAI)           # 対戦を再生して (黒の数, 白の数) を返す
 ```
+
+| 呼び方 | 対戦 |
+|---|---|
+| `play()` | 人間(黒) vs `pandaAI` |
+| `play(f)` / `play(white=f)` | 人間(黒) vs `f` |
+| `play(black=f)` | `f`(黒) vs 人間(白) |
+| `play(black=f1, white=f2)` | `f1` 対 `f2`（人間なし。結果を再生） |
 
 - `board` は `board[y][x]` の 2 次元リスト。`0`: 空, `1`: 黒 (`panda.BLACK`), `2`: 白 (`panda.WHITE`)
 - `stone` は自分の石 (`1` または `2`)
 - `place` に渡される盤面はコピーなので、書き換えても本番の盤面には影響しません
 - 置けない場所を返す・エラーを起こすと反則負けになります
+- 画面には 🤖 と関数名が表示されます（`pandaAI` は 🐼）
 
 ### 使える関数
 
 | 関数 | 説明 |
 |---|---|
+| `pandaAI(board, stone)` | パンダ AI。左上から探して最初に置ける場所に置く（いつも同じ手） |
 | `legal_moves(board, stone)` | 置ける場所 `[(x, y), ...]` |
 | `can_place_x_y(board, stone, x, y)` | `(x, y)` に置けるか |
 | `can_place(board, stone)` | どこかに置けるか |
