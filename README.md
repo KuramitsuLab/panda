@@ -41,11 +41,11 @@ panda.play()
 
 ## AI を作ろう
 
-AI は **`place(board, stone)` という関数**です。「次はここに置く」という場所を返します。
+AI は **`place(board, color)` という関数**です。「次はここに置く」という場所を返します。
 
 ```python
-def my_ai(board, stone):
-    moves = panda.legal_moves(board, stone)   # 置ける場所の一覧
+def my_ai(board, color):
+    moves = panda.legal_moves(board, color)   # 置ける場所の一覧
     return moves[0]                           # いちばん最初の場所に置く
 
 panda.play(my_ai)                             # あなた(黒) vs my_ai(白)
@@ -54,7 +54,7 @@ panda.play(my_ai)                             # あなた(黒) vs my_ai(白)
 | 名前 | 意味 |
 |---|---|
 | `board` | 盤面。2 次元のリストで、`board[row][column]` で調べる（`0`: 空, `1`: 黒, `2`: 白） |
-| `stone` | 自分の石。黒なら `1`、白なら `2` |
+| `color` | 自分の石。黒なら `1`、白なら `2` |
 | 返す値 | 置く場所を `return column, row`（列, 行）の形で返す |
 
 ### ⚠️ 「列」と「行」の順番に注意！
@@ -112,10 +112,10 @@ panda.play(black=my_hyoka, white=panda.hyoka)
 
 | 関数 | 説明 |
 |---|---|
-| `legal_moves(board, stone)` | 置ける場所の一覧 `[(column, row), ...]` |
-| `can_place_at(board, stone, column, row)` | `(column, row)` に置けるか（`True` / `False`） |
-| `can_place(board, stone)` | どこかに置ける場所があるか |
-| `move_stone(board, stone, column, row)` | 石を置いて `board` を更新し、ひっくり返した場所の一覧を返す |
+| `legal_moves(board, color)` | 置ける場所の一覧 `[(column, row), ...]` |
+| `can_place_at(board, color, column, row)` | `(column, row)` に置けるか（`True` / `False`） |
+| `can_place(board, color)` | どこかに置ける場所があるか |
+| `move_stone(board, color, column, row)` | 石を置いて `board` を更新し、ひっくり返した場所の一覧を返す |
 | `copy(board)` | 盤面のコピー（「置いたらどうなるか」の先読みに使う） |
 | `count_stone(board)` | `(黒の数, 白の数)` |
 | `eval_table(size)` | 標準の評価表を作る |

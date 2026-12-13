@@ -19,11 +19,11 @@ NAME = {BLACK: '黒', WHITE: '白'}
 
 
 class Game(object):
-    """黒・白それぞれに AI 関数 place(board, stone) か人間(None)を割り当てて進める。
+    """黒・白それぞれに AI 関数 place(board, color) か人間(None)を割り当てて進める。
 
     イベントは dict:
       move : 石を置いた  {stone, x(列), y(行), flips, black, white, time}
-      pass : パス        {stone}
+      pass : パス        {color}
       foul : 反則負け    {stone, x(列), y(行), reason}
       end  : 終局        {black, white, result}  result = black|white|draw
     """
@@ -49,8 +49,8 @@ class Game(object):
     def size(self):
         return len(self.board)
 
-    def face(self, stone):
-        ai = self.players[stone]
+    def face(self, color):
+        ai = self.players[color]
         return '🧑' if ai is None else label(ai)
 
     def state(self):
@@ -78,57 +78,57 @@ class Game(object):
                 'white' if c['black'] < c['white'] else 'draw'
         events.append({'type': 'end', 'result': result, **c})
 
-    def _apply(self, events, stone, column, row, elapsed=0.0):
-        flips = move_stone(self.board, stone, column, row)
-        events.append({'type': 'move', 'stone': stone, 'x': column, 'y': row,
+    def _apply(self, events, color, column, row, elapsed=0.0):
+        flips = move_stone(self.board, color, column, row)
+        events.append({'type': 'move', 'stone': color, 'x': column, 'y': row,
                        'flips': [list(f) for f in flips],
                        'time': elapsed, **self._counts()})
-        self.turn = 3 - stone
+        self.turn = 3 - color
 
-    def _foul(self, events, stone, column, row, reason, hint):
-        who = f'{NAME[stone]} {self.face(stone)}'
+    def _foul(self, events, color, column, row, reason, hint):
+        who = f'{NAME[color]} {self.face(color)}'
         print(f'❌ {who}: {reason}')
         if hint:
             print('\n'.join('   ' + line for line in hint.split('\n')))
-        events.append({'type': 'foul', 'stone': stone, 'x': column, 'y': row,
+        events.append({'type': 'foul', 'stone': color, 'x': column, 'y': row,
                        'reason': reason, 'hint': hint})
-        self._end(events, 'white' if stone == BLACK else 'black')
+        self._end(events, 'white' if color == BLACK else 'black')
 
-    def _ai_move(self, events, stone):
-        ai = self.players[stone]
+    def _ai_move(self, events, color):
+        ai = self.players[color]
         start = time.time()
         try:
-            ret = ai(copy(self.board), stone)
+            ret = ai(copy(self.board), color)
         except Exception as e:
             reason, hint = describe_exception(e)
             traceback.print_exc()
-            self._foul(events, stone, -1, -1, reason, hint)
+            self._foul(events, color, -1, -1, reason, hint)
             return
         elapsed = time.time() - start
-        self.times[stone] += elapsed
+        self.times[color] += elapsed
         try:
-            column, row = check_move(self.board, stone, ret)
+            column, row = check_move(self.board, color, ret)
         except MoveError as e:
             bc, br = (ret if isinstance(ret, (tuple, list)) and len(ret) == 2
                       and all(isinstance(v, int) for v in ret) else (-1, -1))
-            self._foul(events, stone, bc, br, e.reason, e.hint)
+            self._foul(events, color, bc, br, e.reason, e.hint)
             return
-        self._apply(events, stone, column, row, elapsed)
+        self._apply(events, color, column, row, elapsed)
 
     def _advance(self, events):
         """人間の番になるか、終局するまで進める。"""
         while not self.over:
-            stone = self.turn
-            if not legal_moves(self.board, stone):
-                if not legal_moves(self.board, 3 - stone):
+            color = self.turn
+            if not legal_moves(self.board, color):
+                if not legal_moves(self.board, 3 - color):
                     self._end(events)
                     break
-                events.append({'type': 'pass', 'stone': stone})
-                self.turn = 3 - stone
+                events.append({'type': 'pass', 'stone': color})
+                self.turn = 3 - color
                 continue
-            if self.players[stone] is None:
+            if self.players[color] is None:
                 break  # 人間の入力待ち
-            self._ai_move(events, stone)
+            self._ai_move(events, color)
         return events
 
     # --- JS から呼ばれる操作 ---

@@ -33,13 +33,13 @@ def make_hyoka(table=None):
 
     置ける場所のうち、表の点数がいちばん高い場所に置く（同点なら左上が優先）。
     """
-    def hyoka(board, stone):
+    def hyoka(board, color):
         t = table if table is not None else eval_table(len(board))
         if len(t) != len(board) or any(len(r) != len(board[0]) for r in t):
             raise ValueError(
                 f'評価表の大きさ ({len(t)}行 x {len(t[0])}列) が盤面 '
                 f'({len(board)}行 x {len(board[0])}列) と合っていません')
-        moves = legal_moves(board, stone)
+        moves = legal_moves(board, color)
         if not moves:
             raise ValueError('置ける場所がありません')
         return max(moves, key=lambda m: t[m[1]][m[0]])  # max は先に見つけた方を返す

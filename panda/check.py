@@ -34,14 +34,14 @@ class MoveError(Exception):
 
 
 def validate_ai(fn, who):
-    """play()/run() に渡された AI が place(board, stone) 関数として使えるか確認する。"""
+    """play()/run() に渡された AI が place(board, color) 関数として使えるか確認する。"""
     if fn is None:
         return
     if not callable(fn):
         raise TypeError(
             f'{who}に渡されたものは関数ではありません: {fn!r}\n'
             '→ 関数名だけを渡します。 play(my_ai) のように、( ) を付けずに書きましょう。\n'
-            '  my_ai(board, stone) のように呼び出した結果ではありません。')
+            '  my_ai(board, color) のように呼び出した結果ではありません。')
     try:
         sig = inspect.signature(fn)
     except (TypeError, ValueError):
@@ -51,7 +51,7 @@ def validate_ai(fn, who):
     except TypeError:
         raise TypeError(
             f'{who}の関数 {getattr(fn, "__name__", fn)}{sig} は、引数を 2 つ受け取る必要があります。\n'
-            '→ def my_ai(board, stone): のように、盤面 board と自分の石 stone を受け取ります。') from None
+            '→ def my_ai(board, color): のように、盤面 board と自分の石の色 color を受け取ります。') from None
 
 
 def _as_int(v):
@@ -66,7 +66,7 @@ def _as_int(v):
         return None
 
 
-def check_move(board, stone, ret):
+def check_move(board, color, ret):
     """place の戻り値 ret を検査し、正しければ (column, row) を返す。ダメなら MoveError。"""
     n = len(board)
     if ret is None:
@@ -89,14 +89,14 @@ def check_move(board, stone, ret):
         raise MoveError(f'列と行は整数にしてください。返された値: {ret!r}', hint)
 
     pos = f'(column={column}, row={row})'
-    swapped = (0 <= row < n and 0 <= column < n and can_place_at(board, stone, row, column))
+    swapped = (0 <= row < n and 0 <= column < n and can_place_at(board, color, row, column))
     swap_hint = (f'column と row を逆に返していませんか？ (column, row) = ({row}, {column}) なら置けます。\n'
                  + AXES) if swapped else AXES
     if not (0 <= column < n and 0 <= row < n):
         raise MoveError(f'{pos} は盤面の外です。column, row は 0 から {n - 1} までです。', swap_hint)
     if board[row][column] != 0:
         raise MoveError(f'{pos} にはすでに石があります。', swap_hint)
-    if not can_place_at(board, stone, column, row):
+    if not can_place_at(board, color, column, row):
         raise MoveError(f'{pos} に置いても、相手の石を挟めません。', swap_hint)
     return column, row
 

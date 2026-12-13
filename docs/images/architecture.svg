@@ -17,7 +17,7 @@
 <text x="460.0" y="224" font-size="14" text-anchor="middle" fill="#444">othello.py</text>
 <rect x="650" y="80" width="220" height="210" rx="14" fill="#e9f7ec" stroke="#3a9a55" stroke-width="2"/>
 <text x="760.0" y="114" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">あなたの AI 関数</text>
-<text x="760.0" y="146" font-size="14" text-anchor="middle" fill="#444">place(board, stone)</text>
+<text x="760.0" y="146" font-size="14" text-anchor="middle" fill="#444">place(board, color)</text>
 <text x="760.0" y="172" font-size="14" text-anchor="middle" fill="#444">return column, row</text>
 <text x="760.0" y="198" font-size="14" text-anchor="middle" fill="#444"></text>
 <text x="760.0" y="224" font-size="14" text-anchor="middle" fill="#444">my_ai / hyoka / pandaAI</text>

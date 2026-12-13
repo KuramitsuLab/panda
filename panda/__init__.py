@@ -1,6 +1,6 @@
 """Panda Othello: Google Colab で遊べる・AI を作れるオセロ。
 
-AI は ``place(board, stone)`` という関数で、置く場所 ``(column, row)`` = (列, 行) を返す。
+AI は ``place(board, color)`` という関数で、置く場所 ``(column, row)`` = (列, 行) を返す。
 """
 from .othello import (BLACK, WHITE, EMPTY, make_board, copy, can_place_at,
                       can_place, legal_moves, random, move_stone,
@@ -12,7 +12,7 @@ __version__ = '0.2.0'
 
 
 def play(ai=None, board=None, *, black=None, white=None):
-    """オセロを表示する。AI は place(board, stone) 関数。
+    """オセロを表示する。AI は place(board, color) 関数。
 
     play()                      人間(黒) vs パンダ(pandaAI)
     play(my_ai)                 人間(黒) vs my_ai

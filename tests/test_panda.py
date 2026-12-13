@@ -73,10 +73,10 @@ class GameFlow(unittest.TestCase):
         self.assertTrue(g.state()['human'])
 
     def test_foul_and_crash(self):
-        def bad(board, stone):
+        def bad(board, color):
             return 0, 0
 
-        def crash(board, stone):
+        def crash(board, color):
             raise RuntimeError('boom')
         for ai in (bad, crash):
             g = Game(ai, random, 6)
@@ -85,7 +85,7 @@ class GameFlow(unittest.TestCase):
             self.assertEqual(ev[-1]['result'], 'white')
 
     def test_ai_cannot_mutate_board(self):
-        def cheat(board, stone):
+        def cheat(board, color):
             for row in board:
                 row[:] = [BLACK] * len(row)
             return 0, 0
@@ -123,7 +123,7 @@ class FriendlyErrors(unittest.TestCase):
         return f[0]
 
     def test_none(self):
-        def f(board, stone):
+        def f(board, color):
             pass
         self.assertIn('None', self.foul(f)['reason'])
 
@@ -152,7 +152,7 @@ class FriendlyErrors(unittest.TestCase):
         self.assertIn('すでに石', self.foul(lambda b, s: (2, 2))['reason'])
 
     def test_exception_has_location(self):
-        def f(board, stone):
+        def f(board, color):
             return board[99][0]
         e = self.foul(f)
         self.assertIn('IndexError', e['reason'])

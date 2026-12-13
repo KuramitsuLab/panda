@@ -29,12 +29,12 @@ def copy(board):
     return [row[:] for row in board]
 
 
-def _flips(board, stone, column, row):
-    """(column, row) に stone を置いたときにひっくり返る石の座標リスト。"""
+def _flips(board, color, column, row):
+    """(column, row) に color を置いたときにひっくり返る石の座標リスト。"""
     height, width = len(board), len(board[0])
     if not (0 <= column < width and 0 <= row < height) or board[row][column] != EMPTY:
         return []
-    opponent = 3 - stone
+    opponent = 3 - color
     result = []
     for dc, dr in DIRECTIONS:
         c, r = column + dc, row + dr
@@ -43,47 +43,47 @@ def _flips(board, stone, column, row):
             line.append((c, r))
             c += dc
             r += dr
-        if line and 0 <= c < width and 0 <= r < height and board[r][c] == stone:
+        if line and 0 <= c < width and 0 <= r < height and board[r][c] == color:
             result.extend(line)
     return result
 
 
-def can_place_at(board, stone, column, row):
-    """stone (1:黒, 2:白) を (column, row) = (列, 行) に置けるなら True。"""
-    return len(_flips(board, stone, column, row)) > 0
+def can_place_at(board, color, column, row):
+    """color (1:黒, 2:白) を (column, row) = (列, 行) に置けるなら True。"""
+    return len(_flips(board, color, column, row)) > 0
 
 
-def legal_moves(board, stone):
-    """stone が置けるすべての場所 [(column, row), ...]。"""
+def legal_moves(board, color):
+    """color が置けるすべての場所 [(column, row), ...]。"""
     return [(column, row)
             for row in range(len(board))
             for column in range(len(board[0]))
-            if can_place_at(board, stone, column, row)]
+            if can_place_at(board, color, column, row)]
 
 
-def can_place(board, stone):
-    """stone が置ける場所がどこかにあれば True。"""
-    return len(legal_moves(board, stone)) > 0
+def can_place(board, color):
+    """color が置ける場所がどこかにあれば True。"""
+    return len(legal_moves(board, color)) > 0
 
 
-def random(board, stone):
+def random(board, color):
     """置ける場所からランダムに 1 つ選んで (column, row) を返す。"""
-    moves = legal_moves(board, stone)
+    moves = legal_moves(board, color)
     if not moves:
         raise ValueError('置ける場所がありません')
     return _random.choice(moves)
 
 
-def move_stone(board, stone, column, row):
+def move_stone(board, color, column, row):
     """石を置いてひっくり返す（board を直接書き換える）。
 
     ひっくり返した石の座標リストを返す。置けない場所なら何もせず [] を返す。
     """
-    flips = _flips(board, stone, column, row)
+    flips = _flips(board, color, column, row)
     if flips:
-        board[row][column] = stone
+        board[row][column] = color
         for c, r in flips:
-            board[r][c] = stone
+            board[r][c] = color
     return flips
 
 
@@ -94,14 +94,14 @@ def count_stone(board):
     return black, white
 
 
-def pandaAI(board, stone):
+def pandaAI(board, color):
     """パンダ AI: 左上から順に探して、最初に置ける場所に置く（いつも同じ手を打つ）。
 
-    AI は place(board, stone) という関数で、置く場所 (column, row) = (列, 行) を返す。
+    AI は place(board, color) という関数で、置く場所 (column, row) = (列, 行) を返す。
     これを真似して自分の AI を作ろう。
     """
     for row in range(len(board)):
         for column in range(len(board[0])):
-            if can_place_at(board, stone, column, row):
+            if can_place_at(board, color, column, row):
                 return column, row
     raise ValueError('置ける場所がありません')
