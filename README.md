@@ -23,7 +23,7 @@ panda.play(board=8)   # 8x8
 
 ## AI を作る
 
-AI は `place(board, stone)` という**関数**です。置く場所 `(x, y)` を返します（左上が `(0, 0)`）。
+AI は `place(board, stone)` という**関数**です。置く場所 `(column, row)`（列, 行）を返します。左上が `(0, 0)` で、列は左から、行は上から数えます。
 
 ```python
 import panda
@@ -45,7 +45,7 @@ panda.run(leftmost, panda.pandaAI)           # 対戦を再生して (黒の数,
 | `play(black=f)` | `f`(黒) vs 人間(白) |
 | `play(black=f1, white=f2)` | `f1` 対 `f2`（人間なし。結果を再生） |
 
-- `board` は `board[y][x]` の 2 次元リスト。`0`: 空, `1`: 黒 (`panda.BLACK`), `2`: 白 (`panda.WHITE`)
+- `board` は `board[row][column]` の 2 次元リスト（行が先）。**返す順番は `column, row`（列が先）で、`board[...]` とは逆**です。`0`: 空, `1`: 黒 (`panda.BLACK`), `2`: 白 (`panda.WHITE`)
 - `stone` は自分の石 (`1` または `2`)
 - `place` に渡される盤面はコピーなので、書き換えても本番の盤面には影響しません
 - 置けない場所を返す・エラーを起こすと反則負けになります
@@ -56,11 +56,11 @@ panda.run(leftmost, panda.pandaAI)           # 対戦を再生して (黒の数,
 | 関数 | 説明 |
 |---|---|
 | `pandaAI(board, stone)` | パンダ AI。左上から探して最初に置ける場所に置く（いつも同じ手） |
-| `legal_moves(board, stone)` | 置ける場所 `[(x, y), ...]` |
-| `can_place_x_y(board, stone, x, y)` | `(x, y)` に置けるか |
+| `legal_moves(board, stone)` | 置ける場所 `[(column, row), ...]` |
+| `can_place_x_y(board, stone, column, row)` | `(column, row)` に置けるか |
 | `can_place(board, stone)` | どこかに置けるか |
 | `random_place(board, stone)` | 置ける場所からランダムに 1 つ |
-| `move_stone(board, stone, x, y)` | 石を置いて board を更新。ひっくり返した座標のリストを返す |
+| `move_stone(board, stone, column, row)` | 石を置いて board を更新。ひっくり返した座標のリストを返す |
 | `copy(board)` | 盤面のコピー（先読み用） |
 | `count_stone(board)` | `(黒の数, 白の数)` |
 

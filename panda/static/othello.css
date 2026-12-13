@@ -10,7 +10,7 @@
 .panda-root .p-disc.b { background: #111; }
 .panda-root .p-disc.w { background: #fff; }
 .panda-root canvas { display: block; max-width: 100%; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
-.panda-root .p-status { min-height: 1.5em; margin: 8px 2px 4px; font-size: 15px; }
+.panda-root .p-status { white-space: pre-line; min-height: 1.5em; margin: 8px 2px 4px; font-size: 15px; }
 .panda-root .p-status.warn { color: #c0392b; }
 .panda-root .p-ctrl { display: flex; gap: 6px; }
 .panda-root button { font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid #9aa79a;

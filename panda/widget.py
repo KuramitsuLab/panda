@@ -38,9 +38,9 @@ def show(game, replay=None, width=360):
         if google_output is None:
             print('⚠️ Google Colab 上で実行してください（対戦には Colab の機能を使います）')
         else:
-            def handler(cmd='start', x=None, y=None):
+            def handler(cmd='start', column=None, row=None):
                 try:
-                    return JSON(game.handle(cmd, x, y))
+                    return JSON(game.handle(cmd, column, row))
                 except Exception:
                     import traceback
                     traceback.print_exc()

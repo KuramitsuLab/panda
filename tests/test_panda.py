@@ -112,6 +112,73 @@ class GameFlow(unittest.TestCase):
         self.assertEqual(label(my_ai), '🤖 my_ai')
 
 
+class FriendlyErrors(unittest.TestCase):
+    def foul(self, fn):
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            ev = Game(fn, pandaAI, 6).play_all()
+        f = [e for e in ev if e['type'] == 'foul']
+        self.assertEqual(len(f), 1)
+        self.assertEqual(ev[-1]['result'], 'white')
+        return f[0]
+
+    def test_none(self):
+        def f(board, stone):
+            pass
+        self.assertIn('None', self.foul(f)['reason'])
+
+    def test_single_int(self):
+        self.assertIn('2 つ', self.foul(lambda b, s: 3)['reason'])
+
+    def test_three_values(self):
+        self.assertIn('3 個', self.foul(lambda b, s: (1, 2, 3))['reason'])
+
+    def test_float_and_str(self):
+        self.assertIn('整数', self.foul(lambda b, s: (3.0 / 1, 1))['reason'])
+        self.assertIn('int(', self.foul(lambda b, s: ('3', 1))['hint'])
+
+    def test_swapped_xy_detected(self):
+        from panda.check import check_move, MoveError
+        b = [[0] * 6 for _ in range(6)]
+        b[2][2], b[2][3] = BLACK, WHITE   # 黒は x=4, y=2 に置ける
+        self.assertEqual(check_move(b, BLACK, (4, 2)), (4, 2))
+        with self.assertRaises(MoveError) as c:
+            check_move(b, BLACK, (2, 4))  # x と y が逆
+        self.assertIn('挟めません', c.exception.reason)
+        self.assertIn('(column, row) = (4, 2)', c.exception.hint)
+
+    def test_out_of_range_and_occupied(self):
+        self.assertIn('盤面の外', self.foul(lambda b, s: (6, 0))['reason'])
+        self.assertIn('すでに石', self.foul(lambda b, s: (2, 2))['reason'])
+
+    def test_exception_has_location(self):
+        def f(board, stone):
+            return board[99][0]
+        e = self.foul(f)
+        self.assertIn('IndexError', e['reason'])
+        self.assertIn('行目', e['hint'])
+        self.assertIn('board[99][0]', e['hint'])
+
+    def test_numpy_like_ints_ok(self):
+        class I:
+            def __init__(self, v): self.v = v
+            def __index__(self): return self.v
+        g = Game(lambda b, s: (I(3), I(1)), pandaAI, 6)
+        self.assertEqual(g.play_all()[0]['type'], 'move')
+
+    def test_validate_not_callable(self):
+        with self.assertRaises(TypeError) as c:
+            Game(pandaAI([[0]*6]*6 if False else make_board(6), BLACK), None, 6)
+        self.assertIn('関数ではありません', str(c.exception))
+
+    def test_validate_arity(self):
+        def one(board):
+            return 0, 0
+        with self.assertRaises(TypeError) as c:
+            Game(one, None, 6)
+        self.assertIn('引数を 2 つ', str(c.exception))
+
+
 class PandaAITest(unittest.TestCase):
     def test_first_legal_from_top_left(self):
         b = make_board(6)

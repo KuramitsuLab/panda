@@ -15,6 +15,7 @@ function PandaOthello(cfg) {
   const statusEl = root.querySelector('.p-status');
   const ctrl = root.querySelector('.p-ctrl');
   const players = root.querySelectorAll('.p-player');
+  statusEl.style.maxWidth = W + 'px';
 
   const dpr = window.devicePixelRatio || 1;
   canvas.width = W * dpr; canvas.height = W * dpr;
@@ -25,7 +26,7 @@ function PandaOthello(cfg) {
   // ---- 状態 ----
   let board, legal = [], turn = 1, humanTurn = false, busy = false, over = false;
   let last = null, hover = null, anims = {}, counts = { black: 0, white: 0 };
-  let token = 0, paused = false, fast = false;
+  let token = 0, paused = false, fast = false, fouled = false;
 
   const copy = b => b.map(r => r.slice());
   const count = () => {
@@ -169,7 +170,8 @@ function PandaOthello(cfg) {
       draw();
       await pause(900);
     } else if (ev.type === 'foul') {
-      setStatus(`${cfg.faces[ev.stone]} ${NAME[ev.stone]}: ${ev.reason}` + (ev.x >= 0 ? ` (${ev.x}, ${ev.y})` : ''), true);
+      fouled = true;
+      setStatus(`${cfg.faces[ev.stone]} ${NAME[ev.stone]}: ${ev.reason}` + (ev.hint ? '\n' + ev.hint : ''), true);
       draw();
       await pause(700);
     } else if (ev.type === 'illegal') {
@@ -177,8 +179,8 @@ function PandaOthello(cfg) {
     } else if (ev.type === 'end') {
       over = true;
       count();
-      const foul = statusEl.classList.contains('warn') ? statusEl.textContent + ' → ' : '';
-      setStatus(foul + resultText(ev), !!foul);
+      const foul = fouled ? statusEl.textContent + '\n→ ' : '';
+      setStatus(foul + resultText(ev), fouled);
       draw();
     }
   }
@@ -203,7 +205,7 @@ function PandaOthello(cfg) {
       const r = await google.colab.kernel.invokeFunction(cfg.callback, [cmd, x, y], {});
       const data = r.data['application/json'];
       if (data.init) {
-        board = copy(data.init); last = null; anims = {}; count(); over = false;
+        board = copy(data.init); last = null; anims = {}; count(); over = false; fouled = false;
       }
       await applyEvents(data.events);
       applyState(data.state);
@@ -233,7 +235,7 @@ function PandaOthello(cfg) {
   // ---- 再生モード ----
   async function playReplay() {
     const tk = ++token;
-    board = copy(cfg.board); last = null; anims = {}; over = false; turn = 1;
+    board = copy(cfg.board); last = null; anims = {}; over = false; turn = 1; fouled = false;
     paused = false; fast = false; count(); draw();
     setStatus('対局開始');
     await pause(500);

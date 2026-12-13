@@ -1,7 +1,8 @@
 """オセロのルール（表示に依存しない純粋なロジック）。
 
-盤面は 2 次元リスト ``board[y][x]``。 0: 空, 1: 黒(BLACK), 2: 白(WHITE)。
-座標は (x, y) で 0 始まり。左上が (0, 0)。
+盤面は 2 次元リスト ``board[row][column]``。 0: 空, 1: 黒(BLACK), 2: 白(WHITE)。
+座標は (column, row) = (列, 行) で 0 始まり。左上が (0, 0)。
+盤面は board[row][column] で参照する（行が先、列が後）。
 """
 import random
 
@@ -28,36 +29,36 @@ def copy(board):
     return [row[:] for row in board]
 
 
-def _flips(board, stone, x, y):
-    """(x, y) に stone を置いたときにひっくり返る石の座標リスト。"""
-    h, w = len(board), len(board[0])
-    if not (0 <= x < w and 0 <= y < h) or board[y][x] != EMPTY:
+def _flips(board, stone, column, row):
+    """(column, row) に stone を置いたときにひっくり返る石の座標リスト。"""
+    height, width = len(board), len(board[0])
+    if not (0 <= column < width and 0 <= row < height) or board[row][column] != EMPTY:
         return []
     opponent = 3 - stone
     result = []
-    for dx, dy in DIRECTIONS:
-        nx, ny = x + dx, y + dy
+    for dc, dr in DIRECTIONS:
+        c, r = column + dc, row + dr
         line = []
-        while 0 <= nx < w and 0 <= ny < h and board[ny][nx] == opponent:
-            line.append((nx, ny))
-            nx += dx
-            ny += dy
-        if line and 0 <= nx < w and 0 <= ny < h and board[ny][nx] == stone:
+        while 0 <= c < width and 0 <= r < height and board[r][c] == opponent:
+            line.append((c, r))
+            c += dc
+            r += dr
+        if line and 0 <= c < width and 0 <= r < height and board[r][c] == stone:
             result.extend(line)
     return result
 
 
-def can_place_x_y(board, stone, x, y):
-    """stone (1:黒, 2:白) を (x, y) に置けるなら True。"""
-    return len(_flips(board, stone, x, y)) > 0
+def can_place_x_y(board, stone, column, row):
+    """stone (1:黒, 2:白) を (column, row) = (列, 行) に置けるなら True。"""
+    return len(_flips(board, stone, column, row)) > 0
 
 
 def legal_moves(board, stone):
-    """stone が置けるすべての座標 [(x, y), ...]。"""
-    return [(x, y)
-            for y in range(len(board))
-            for x in range(len(board[0]))
-            if can_place_x_y(board, stone, x, y)]
+    """stone が置けるすべての場所 [(column, row), ...]。"""
+    return [(column, row)
+            for row in range(len(board))
+            for column in range(len(board[0]))
+            if can_place_x_y(board, stone, column, row)]
 
 
 def can_place(board, stone):
@@ -66,23 +67,23 @@ def can_place(board, stone):
 
 
 def random_place(board, stone):
-    """置ける場所からランダムに 1 つ選んで (x, y) を返す。"""
+    """置ける場所からランダムに 1 つ選んで (column, row) を返す。"""
     moves = legal_moves(board, stone)
     if not moves:
         raise ValueError('置ける場所がありません')
     return random.choice(moves)
 
 
-def move_stone(board, stone, x, y):
+def move_stone(board, stone, column, row):
     """石を置いてひっくり返す（board を直接書き換える）。
 
     ひっくり返した石の座標リストを返す。置けない場所なら何もせず [] を返す。
     """
-    flips = _flips(board, stone, x, y)
+    flips = _flips(board, stone, column, row)
     if flips:
-        board[y][x] = stone
-        for fx, fy in flips:
-            board[fy][fx] = stone
+        board[row][column] = stone
+        for c, r in flips:
+            board[r][c] = stone
     return flips
 
 
@@ -96,11 +97,11 @@ def count_stone(board):
 def pandaAI(board, stone):
     """パンダ AI: 左上から順に探して、最初に置ける場所に置く（いつも同じ手を打つ）。
 
-    AI は place(board, stone) という関数で、置く場所 (x, y) を返す。
+    AI は place(board, stone) という関数で、置く場所 (column, row) = (列, 行) を返す。
     これを真似して自分の AI を作ろう。
     """
-    for y in range(len(board)):
-        for x in range(len(board[0])):
-            if can_place_x_y(board, stone, x, y):
-                return x, y
+    for row in range(len(board)):
+        for column in range(len(board[0])):
+            if can_place_x_y(board, stone, column, row):
+                return column, row
     raise ValueError('置ける場所がありません')
