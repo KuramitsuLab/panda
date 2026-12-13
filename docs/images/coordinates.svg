@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="560" viewBox="0 0 780 560" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<rect width="780" height="560" fill="#ffffff"/>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#222">盤面の座標：列(column)と行(row)</text>
+<rect x="110" y="130" width="360" height="360" fill="#1f7a3a" stroke="#0f4d22" stroke-width="3"/>
+<line x1="110" y1="130" x2="110" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="130" x2="470" y2="130" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="170" y1="130" x2="170" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="190" x2="470" y2="190" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="230" y1="130" x2="230" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="250" x2="470" y2="250" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="290" y1="130" x2="290" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="310" x2="470" y2="310" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="350" y1="130" x2="350" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="370" x2="470" y2="370" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="410" y1="130" x2="410" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="430" x2="470" y2="430" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="470" y1="130" x2="470" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<line x1="110" y1="490" x2="470" y2="490" stroke="#0f4d22" stroke-width="1.5"/>
+<rect x="293" y="193" width="54" height="54" fill="#ffe066" fill-opacity="0.55" stroke="#f0a000" stroke-width="3"/>
+<text x="320.0" y="232.0" font-size="34" text-anchor="middle" fill="#b36b00" font-weight="bold">★</text>
+<circle cx="260.0" cy="280.0" r="24" fill="#111" stroke="#000" stroke-width="1.5"/>
+<circle cx="320.0" cy="280.0" r="24" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<circle cx="260.0" cy="340.0" r="24" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<circle cx="320.0" cy="340.0" r="24" fill="#111" stroke="#000" stroke-width="1.5"/>
+<text x="140.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">0</text>
+<text x="92" y="167.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">0</text>
+<text x="200.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">1</text>
+<text x="92" y="227.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">1</text>
+<text x="260.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">2</text>
+<text x="92" y="287.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">2</text>
+<text x="320.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">3</text>
+<text x="92" y="347.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">3</text>
+<text x="380.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">4</text>
+<text x="92" y="407.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">4</text>
+<text x="440.0" y="118" font-size="20" text-anchor="middle" fill="#1b5e20" font-weight="bold">5</text>
+<text x="92" y="467.0" font-size="20" text-anchor="middle" fill="#b23a00" font-weight="bold">5</text>
+<text x="110" y="86" font-size="17" fill="#1b5e20" font-weight="bold">列 column →（左から数える）</text>
+<text x="30" y="526" font-size="17" fill="#b23a00" font-weight="bold">行 row ↓（上から数える）</text>
+<text x="30" y="554" font-size="15" fill="#444">黒い石=黒(1)　白い石=白(2)　空きマス=0　　左上が (0, 0)</text>
+<rect x="520" y="150" width="235" height="250" rx="12" fill="#f4f7f2" stroke="#9aa79a"/>
+<text x="536" y="182" font-size="17" font-weight="bold" fill="#222">★ のマスは…</text>
+<text x="536" y="216" font-size="15" fill="#444">調べるとき（行が先）</text>
+<text x="536" y="244" font-size="20" fill="#b23a00" font-family="Menlo,Consolas,monospace" font-weight="bold">board[1][3]</text>
+<text x="536" y="286" font-size="15" fill="#444">返すとき（列が先）</text>
+<text x="536" y="314" font-size="20" fill="#1b5e20" font-family="Menlo,Consolas,monospace" font-weight="bold">return 3, 1</text>
+<text x="536" y="358" font-size="14" fill="#c0392b" font-weight="bold">順番が逆！ 間違えやすいので注意</text>
+<text x="536" y="380" font-size="13" fill="#666">(column=3, row=1)</text>
+</svg>

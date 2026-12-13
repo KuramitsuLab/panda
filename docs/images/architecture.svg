@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<rect width="900" height="500" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#222">panda のしくみ</text>
+<rect x="30" y="80" width="240" height="210" rx="14" fill="#e8f1ff" stroke="#4a78c2" stroke-width="2"/>
+<text x="150.0" y="114" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">ブラウザ (JavaScript)</text>
+<text x="150.0" y="146" font-size="14" text-anchor="middle" fill="#444">盤面の表示</text>
+<text x="150.0" y="172" font-size="14" text-anchor="middle" fill="#444">石のアニメーション</text>
+<text x="150.0" y="198" font-size="14" text-anchor="middle" fill="#444">クリックの受けつけ</text>
+<text x="150.0" y="224" font-size="14" text-anchor="middle" fill="#444">static/othello.js</text>
+<text x="150.0" y="250" font-size="14" text-anchor="middle" fill="#444">widget.py が表示</text>
+<rect x="350" y="80" width="220" height="210" rx="14" fill="#fff6dc" stroke="#d19a1a" stroke-width="2"/>
+<text x="460.0" y="114" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Python：対局の進行</text>
+<text x="460.0" y="146" font-size="14" text-anchor="middle" fill="#444">手番・パス・終局</text>
+<text x="460.0" y="172" font-size="14" text-anchor="middle" fill="#444">ルールの判定</text>
+<text x="460.0" y="198" font-size="14" text-anchor="middle" fill="#444">game.py</text>
+<text x="460.0" y="224" font-size="14" text-anchor="middle" fill="#444">othello.py</text>
+<rect x="650" y="80" width="220" height="210" rx="14" fill="#e9f7ec" stroke="#3a9a55" stroke-width="2"/>
+<text x="760.0" y="114" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">あなたの AI 関数</text>
+<text x="760.0" y="146" font-size="14" text-anchor="middle" fill="#444">place(board, stone)</text>
+<text x="760.0" y="172" font-size="14" text-anchor="middle" fill="#444">return column, row</text>
+<text x="760.0" y="198" font-size="14" text-anchor="middle" fill="#444"></text>
+<text x="760.0" y="224" font-size="14" text-anchor="middle" fill="#444">my_ai / hyoka / pandaAI</text>
+<line x1="272" y1="150" x2="348" y2="150" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="310" y="134" font-size="13" text-anchor="middle" fill="#333">クリック</text>
+<text x="310" y="172" font-size="13" text-anchor="middle" fill="#333">(列, 行)</text>
+<line x1="348" y1="235" x2="272" y2="235" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="310" y="220" font-size="13" text-anchor="middle" fill="#333">イベント</text>
+<text x="310" y="258" font-size="13" text-anchor="middle" fill="#333">move/pass/end</text>
+<line x1="572" y1="150" x2="648" y2="150" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="610" y="134" font-size="13" text-anchor="middle" fill="#333">盤面</text>
+<text x="610" y="172" font-size="13" text-anchor="middle" fill="#333">board</text>
+<line x1="648" y1="235" x2="572" y2="235" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="610" y="220" font-size="13" text-anchor="middle" fill="#333">置く場所</text>
+<text x="610" y="258" font-size="13" text-anchor="middle" fill="#333">(列, 行)</text>
+<rect x="330" y="350" width="260" height="100" rx="14" fill="#fdeceb" stroke="#c0392b" stroke-width="2"/>
+<text x="460.0" y="384" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">check.py：間違いを発見</text>
+<text x="460.0" y="416" font-size="14" text-anchor="middle" fill="#444">返り値とエラーを検査</text>
+<text x="460.0" y="442" font-size="14" text-anchor="middle" fill="#444">日本語でヒントを出す</text>
+<line x1="460" y1="292" x2="460" y2="348" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="472" y="324" font-size="13" fill="#c0392b">AI の返した手をチェック</text>
+<text x="30" y="486" font-size="14" fill="#666">人間の番はクリック→Python が盤面を更新。相手が AI のときは、Python が AI 関数を呼んで手を決めます。</text>
+</svg>

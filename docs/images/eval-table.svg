@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="564" viewBox="0 0 860 564" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',Meiryo,sans-serif">
+<rect width="860" height="564" fill="#ffffff"/>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#222">評価表（eval_table(6)）：マスごとの点数</text>
+<text x="30" y="68" font-size="15" fill="#555">置ける場所のうち、点数がいちばん高いマスに置く。table[row][column] が点数。</text>
+<rect x="40" y="100" width="64" height="64" fill="#2e9e4f" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="140.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">30</text>
+<rect x="104" y="100" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="140.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="168" y="100" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="140.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="232" y="100" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="140.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="296" y="100" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="140.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="360" y="100" width="64" height="64" fill="#2e9e4f" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="140.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">30</text>
+<rect x="40" y="164" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="204.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="104" y="164" width="64" height="64" fill="#d9533b" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="204.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">-15</text>
+<rect x="168" y="164" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="204.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="232" y="164" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="204.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="296" y="164" width="64" height="64" fill="#d9533b" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="204.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">-15</text>
+<rect x="360" y="164" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="204.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="40" y="228" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="268.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="104" y="228" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="268.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="168" y="228" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="268.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="232" y="228" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="268.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="296" y="228" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="268.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="360" y="228" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="268.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="40" y="292" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="332.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="104" y="292" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="332.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="168" y="292" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="332.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="232" y="292" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="332.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="296" y="292" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="332.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="360" y="292" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="332.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="40" y="356" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="396.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="104" y="356" width="64" height="64" fill="#d9533b" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="396.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">-15</text>
+<rect x="168" y="356" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="396.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="232" y="356" width="64" height="64" fill="#fbd9cf" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="396.0" font-size="22" text-anchor="middle" fill="#7a2a12" font-weight="bold">-3</text>
+<rect x="296" y="356" width="64" height="64" fill="#d9533b" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="396.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">-15</text>
+<rect x="360" y="356" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="396.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="40" y="420" width="64" height="64" fill="#2e9e4f" stroke="#fff" stroke-width="3"/>
+<text x="72.0" y="460.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">30</text>
+<rect x="104" y="420" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="136.0" y="460.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="168" y="420" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="200.0" y="460.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="232" y="420" width="64" height="64" fill="#f1f1ec" stroke="#fff" stroke-width="3"/>
+<text x="264.0" y="460.0" font-size="22" text-anchor="middle" fill="#333" font-weight="bold">0</text>
+<rect x="296" y="420" width="64" height="64" fill="#f19a86" stroke="#fff" stroke-width="3"/>
+<text x="328.0" y="460.0" font-size="22" text-anchor="middle" fill="#5a1608" font-weight="bold">-12</text>
+<rect x="360" y="420" width="64" height="64" fill="#2e9e4f" stroke="#fff" stroke-width="3"/>
+<text x="392.0" y="460.0" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">30</text>
+<rect x="454" y="110" width="28" height="28" rx="4" fill="#2e9e4f" stroke="#bbb"/>
+<text x="494" y="130" font-size="16" fill="#333">角：取られにくい</text>
+<rect x="454" y="154" width="28" height="28" rx="4" fill="#d9533b" stroke="#bbb"/>
+<text x="494" y="174" font-size="16" fill="#333">角の斜めとなり：危険</text>
+<rect x="454" y="198" width="28" height="28" rx="4" fill="#f19a86" stroke="#bbb"/>
+<text x="494" y="218" font-size="16" fill="#333">角のとなり：角を取られやすい</text>
+<rect x="454" y="242" width="28" height="28" rx="4" fill="#fbd9cf" stroke="#bbb"/>
+<text x="494" y="262" font-size="16" fill="#333">内側の一周：やや低い</text>
+<rect x="454" y="286" width="28" height="28" rx="4" fill="#f1f1ec" stroke="#bbb"/>
+<text x="494" y="306" font-size="16" fill="#333">ふつう (0)</text>
+<text x="30" y="524" font-size="15" fill="#666">数字は自由に書き換えられる：table[0][0] = 100 → panda.make_hyoka(table)</text>
+</svg>
